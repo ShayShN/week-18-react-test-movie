@@ -1,23 +1,32 @@
 import { create } from "zustand";
 
 const myCallback = (set) => {
-    return {
-        movies: [],
-        addToCart: (film) => {
-            set((state) => {
-                return {movies: [...state.movies, film]}
-            })
-        },
-        removeFromCart: (film) => {
-            set((state) => {
-                return {movies: state.movies.filter((item) => item.id !== film.id)}
-            })
-        },
-        claerCart: () => {
-            set({movies: []});
-        }
-    }
-}
-const useCartStore = create(myCallback);
+  return {
 
-export default useCartStore;
+    movies: [],
+    selected: [],
+    click: [],
+
+    setClick: (click) => set({ click }),
+    setMovies: (movies) => set({ movies }),
+
+    addToCart: (movie) =>
+      set((state) => ({
+        selected: [...state.selected, movie],
+      })),
+
+    removeFromCart: (movie) =>
+      set((state) => ({
+        selected: state.selected.filter(
+          (item) => item.id !== movie.id
+        ),
+      })),
+
+    clearCart: () => set({ selected: [] }),
+
+  };
+};
+
+const useMoviesStore = create(myCallback);
+
+export default useMoviesStore;

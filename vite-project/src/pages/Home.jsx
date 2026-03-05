@@ -1,35 +1,61 @@
-import React, { useEffect } from 'react'
-import { GlobalContext } from '../store/Zustandstore';
+import React, { useEffect, useState } from 'react'
+import useMoviesStore from '../store/Zustandstore';
+import { getDataMovies } from '../api/fetchWrapper';
+import MovieCard from '../components/MovieCard';
 
 export default function Home() {
 
+    const { movies, setMovies } = useMoviesStore()
+
+    const [search, setSearch] = useState("")
+
     useEffect(() => {
-        const { dataset, setDataset } = useContext(GlobalContext);
-        const [search, setSearch] = useState("");
 
-        if (dataset.length === 0) {
-            fetch("http://localhost:3001/")
-                .then(res => res.json())
-                .then(data => setDataset(data));
+        const loadmovie = async () => {
+            try {
+                const data = await getDataMovies()
+                setMovies(data)
+            } catch (err) {
+                console.error(err.message)
+            }
         }
-    }, []);
 
-    const filtered = dataset.filter(movie =>
-        (movie.Title?.toLowerCase().includes(search.toLowerCase())));
+        if (movies.length === 0) {
+            loadmovie()
+        }
+
+    }, [])
+
+    const filtered = movies.filter(movie =>
+        movie.Title?.toLowerCase().includes(search.toLowerCase())
+    )
 
     return (
         <section>
-            <h1>Movie Night</h1>
+
+            <h1 className='font-bold'>Movie Night</h1>
             <p>Search a movie and pick your seats</p>
+
             <input
-                className='border rounded-2xl p-3 w-[60vw]' type="text" placeholder='Search movie by title...'
+                className='border rounded-2xl p-3 w-[60vw]'
+                type="text"
+                placeholder='Search movie by title...'
                 value={search}
                 onChange={e => setSearch(e.target.value)}
             />
 
-            <div>
-                <p></p>
+            <div className='flex flex-wrap gap-5'>
+
+                {filtered.map((movie) => (
+                    <MovieCard
+                        key={movie.id}
+                        movie={movie}
+                        
+                    />
+                ))}
+
             </div>
+
         </section>
     )
 }

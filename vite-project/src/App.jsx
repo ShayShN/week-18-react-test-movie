@@ -1,23 +1,21 @@
-import { useState } from 'react'
 import './App.css'
 import Home from './pages/Home'
-import { GlobalContext } from './store/Zustandstore';
+import Seats from './pages/Seats'
+import Details from './pages/Details'
+import { Routes, Route } from 'react-router-dom'
 
 function App() {
-  const [count, setCount] = useState(0)
-
-  const [dataset, setDataset] = useState([]);
 
   return (
-
-    <GlobalContext.Provider
-      value={{ dataset, setDataset }}
-    >
-      <nav>
-        <Home />
-      </nav>
+    <div>
       
-    </GlobalContext.Provider>
+        <Routes>
+          <Route path='/' element={<Home />}></Route>
+          <Route path='/seats' element={<Seats />}></Route>
+           <Route path='/details' element={<Details />}></Route>
+        </Routes>
+      
+    </div>
 
   )
 }

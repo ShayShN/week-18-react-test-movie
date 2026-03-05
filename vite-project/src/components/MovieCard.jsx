@@ -1,29 +1,27 @@
-import React, { useState } from 'react'
-import useCartStore from '../store/Zustandstore'
+import Seats from "../pages/Seats"
+import { Link } from 'react-router';
+import useMoviesStore from "../store/Zustandstore";
 
-export default function MovieCard() {
-    const cart = useCartStore((state) => state.movies);
+export default function MovieCard({ movie }) {
 
-    const [isInCart, setIsInCart] = useState(false);
+    const { setClick } = useMoviesStore()
+    
 
-   useEffect(() => {
-        const itemInCart = cart.find((item) => item.id == product.id);
-        if (itemInCart) {
-            setIsInCart(true);
-        } else {
-            setIsInCart(false);
-        }
-    }, [cart]);
 
     return (
-        <div className='card'>
-            {<h2>{film.image}</h2>}
-            <p>{film.Year}</p>
-            <p>{film.Runtime}</p>
-            {<p>{film.Genre}</p>}
-            {<p>{film.Language}</p>}
-            {/* {<button onClick={() => addToCart(product)}>Add to cart</button>} */}
-            {/* {<button onClick={() => removeFromCart(product)}>Remove from cart</button>} */}
-        </div>
+        <Link to={'/details'}  className="flex flex-col   border rounded-2xl w-[25vw]">
+
+            <img className="size-full" src={movie.Images[0]} />
+            <h2>{movie.Title}</h2>
+            <p>Year:  {movie.Year}</p>
+            <p>Runtime: {movie.Runtime}</p>
+            <p>Genre:  {movie.Genre}</p>
+            <p>Language:{movie.Language}</p>
+            <Link className="bg-yellow-300 self-center p-2 rounded-2xl w-[60%] hover:cursor-pointer"
+                to={'/seats'}>
+                Select Seats
+            </Link>
+
+        </Link>
     )
 }
