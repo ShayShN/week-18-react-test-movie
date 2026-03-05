@@ -1,11 +1,12 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import useMoviesStore from '../store/Zustandstore'
 import Loader from '../components/Loader'
+import { getDataMovies } from "../api/fetchWrapper";
 
 
 export default function Details() {
-    const { movies, setMovies, setClick } = useMoviesStore()
-    const [search, setSearch] = useState("")
+    const { movies, setMovies, click } = useMoviesStore()
+    
 
     useEffect(() => {
     
@@ -24,13 +25,11 @@ export default function Details() {
     
         }, [])
 
-        const filtered = movies.find(movie =>
-        movie.Title?.toLowerCase().includes(search.toLowerCase())
-    )
+    
 
   return (
     <div>
-        <Loader movie={filtered}></Loader>
+        <Loader movie={click}/>
     </div>
   )
 }

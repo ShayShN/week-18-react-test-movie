@@ -5,7 +5,7 @@ const myCallback = (set) => {
 
     movies: [],
     selected: [],
-    click: [],
+    click: null,
 
     setClick: (click) => set({ click }),
     setMovies: (movies) => set({ movies }),
